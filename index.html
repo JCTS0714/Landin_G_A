@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo Atlantis — Holding Empresarial</title>
+  <link rel="icon" type="image/png" href="./Logos/logo_alta_calidad.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:    { DEFAULT: '#0B1E4A', light: '#122460', dark: '#060F27' },
+            teal:    { DEFAULT: '#00C2CB', light: '#33D4DC', dark: '#009BA3' },
+            gold:    { DEFAULT: '#F5A623', light: '#FFBB4D', dark: '#C4841A' },
+            lumina:  { DEFAULT: '#7C3AED', light: '#9B59F5', dark: '#5B21B6' },
+            slate2:  { DEFAULT: '#F0F4FF' },
+          },
+          fontFamily: {
+            sans:    ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* ── Gradient backgrounds ──────────────────────────── */
+    .hero-bg {
+      background: linear-gradient(135deg, #060F27 0%, #0B1E4A 45%, #122460 100%);
+    }
+    .teal-gradient {
+      background: linear-gradient(135deg, #00C2CB, #009BA3);
+    }
+    .lumina-gradient {
+      background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F5A623, #C4841A);
+    }
+    .section-dark {
+      background: linear-gradient(180deg, #060F27 0%, #0B1E4A 100%);
+    }
+
+    /* ── Animated hero text ────────────────────────────── */
+    .hero-title span {
+      display: inline-block;
+      background: linear-gradient(90deg, #F5A623, #00C2CB, #F5A623);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* ── Navbar scroll effect ──────────────────────────── */
+    #navbar {
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(6, 15, 39, 0.97) !important;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    /* ── Service cards ─────────────────────────────────── */
+    .service-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    /* ── Feature list items ────────────────────────────── */
+    .feature-item::before {
+      content: '';
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 10px;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .feature-teal::before  { background: #00C2CB; }
+    .feature-gold::before  { background: #F5A623; }
+    .feature-lumina::before{ background: #9B59F5; }
+
+    /* ── Stats counter ─────────────────────────────────── */
+    .stat-card {
+      border-top: 3px solid;
+    }
+
+    /* ── Floating particles ────────────────────────────── */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ── Divider wave ──────────────────────────────────── */
+    .wave-divider svg { display: block; }
+
+    /* ── CTA pulse button ──────────────────────────────── */
+    .btn-pulse {
+      animation: pulse-ring 2.5s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(245,166,35,.55); }
+      70%  { box-shadow: 0 0 0 16px rgba(245,166,35,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+    }
+
+    /* ── Mobile menu ───────────────────────────────────── */
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.4s ease; }
+  </style>
+</head>
+
+<body class="font-sans bg-gray-50 text-gray-800 overflow-x-hidden">
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  NAVBAR                                                  ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-3">
+      <img src="Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-10 object-contain" />
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+      <li><a href="#nosotros"    class="hover:text-teal transition-colors">Nosotros</a></li>
+      <li><a href="#servicios"   class="hover:text-teal transition-colors">Servicios</a></li>
+      <li><a href="CRM/"      class="hover:text-teal transition-colors">Lumina CRM</a></li>
+      <li><a href="Branding/"    class="hover:text-teal transition-colors">Branding</a></li>
+      <li><a href="facturacion/" class="hover:text-teal transition-colors">Facturación</a></li>
+      <li>
+        <a href="#contacto"
+           class="ml-2 px-5 py-2 rounded-full bg-gold text-navy font-semibold text-sm hover:bg-gold-light transition-all">
+          Contáctanos
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 opacity-0 bg-navy-dark/95 backdrop-blur px-6">
+    <ul class="py-4 flex flex-col gap-4 text-white/90 text-sm font-medium">
+      <li><a href="#nosotros"    onclick="closeMobile()" class="block hover:text-teal">Nosotros</a></li>
+      <li><a href="#servicios"   onclick="closeMobile()" class="block hover:text-teal">Servicios</a></li>
+      <li><a href="CRM/index.html"      onclick="closeMobile()" class="block hover:text-teal">Lumina CRM</a></li>
+      <li><a href="branding/"    onclick="closeMobile()" class="block hover:text-teal">Branding</a></li>
+      <li><a href="facturacion/" onclick="closeMobile()" class="block hover:text-teal">Facturación Electrónica</a></li>
+      <li><a href="#contacto"    onclick="closeMobile()" class="block px-4 py-2 rounded-full bg-gold text-navy text-center font-semibold">Contáctanos</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  HERO                                                    ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="hero" class="hero-bg relative min-h-screen flex items-center overflow-hidden">
+
+  <!-- Decorative particles -->
+  <div class="particle w-96 h-96 bg-teal top-[-80px] left-[-80px]"></div>
+  <div class="particle w-64 h-64 bg-gold bottom-20 right-10" style="animation-delay:3s"></div>
+  <div class="particle w-48 h-48 bg-lumina top-1/3 right-1/4" style="animation-delay:1.5s"></div>
+
+  <!-- Grid overlay -->
+  <div class="absolute inset-0 opacity-5"
+       style="background-image: linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
+              background-size: 60px 60px;">
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Left: text -->
+    <div data-aos="fade-right" data-aos-duration="900">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-widest text-teal border border-teal/40 mb-6 uppercase">
+        Holding Empresarial
+      </span>
+      <h1 class="hero-title font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+        Impulsa tu<br/>empresa con<br/><span>soluciones reales</span>
+      </h1>
+      <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-10 max-w-lg">
+        Grupo Atlantis reúne tecnología, identidad de marca y cumplimiento fiscal
+        en un ecosistema de servicios diseñado para hacer crecer tu negocio.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#servicios"
+           class="btn-pulse px-8 py-4 rounded-full bg-gold text-navy font-bold text-sm tracking-wide hover:bg-gold-light transition-all">
+          Conoce nuestros servicios
+        </a>
+        <a href="#nosotros"
+           class="px-8 py-4 rounded-full border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-all">
+          Quiénes somos
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: floating service pills -->
+    <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="200"
+         class="hidden md:flex flex-col gap-5 items-end">
+
+      <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 w-80">
+        <div class="w-12 h-12 rounded-xl lumina-gradient flex items-center justify-center text-white text-xl">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Lumina CRM</p>
+          <p class="text-white/60 text-xs">Gestión inteligente de clientes</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 w-80 ml-8">
+        <div class="w-12 h-12 rounded-xl teal-gradient flex items-center justify-center text-white text-xl">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Branding Estratégico</p>
+          <p class="text-white/60 text-xs">Identidad que genera impacto</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 w-80">
+        <div class="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-white text-xl">
+          <i class="fa-solid fa-file-invoice"></i>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Facturación Electrónica</p>
+          <p class="text-white/60 text-xs">Cumplimiento tributario sin complicaciones</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave bottom -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F0F4FF"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  NOSOTROS                                                ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="nosotros" class="bg-slate2 py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: tagline -->
+      <div data-aos="fade-right">
+        <span class="text-xs font-bold tracking-widest text-teal uppercase">¿Quiénes somos?</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 mb-6 leading-tight">
+          Un holding creado para <span class="text-teal"> impulsar negocios sostenibles.</span>
+        </h2>
+        <p class="text-gray-600 text-lg leading-relaxed mb-6">
+Grupo Atlantis es una empresa holding que integra un portafolio de soluciones empresariales de alto impacto. Desde la gestión de relaciones con clientes hasta la imagen corporativa y la administración comercial con facturación electrónica, somos el aliado estratégico que tu empresa necesita para escalar.
+        </p>
+        <p class="text-gray-600 text-lg leading-relaxed">
+          Con un enfoque estratégico e integral, alineamos cada área de tu negocio para generar sinergias que impulsan resultados superiores y consolidan un crecimiento sostenible.
+        </p>
+        <div class="mt-8 flex gap-6">
+          <div>
+            <p class="text-3xl font-bold text-navy">500<span class="text-teal">+</span></p>
+            <p class="text-sm text-gray-500">Empresas atendidas</p>
+          </div>
+          <div class="w-px bg-gray-200"></div>
+          <div>
+            <p class="text-3xl font-bold text-navy">8<span class="text-teal">+</span></p>
+            <p class="text-sm text-gray-500">Años de experiencia</p>
+          </div>
+          <div class="w-px bg-gray-200"></div>
+          <div>
+            <p class="text-3xl font-bold text-navy">99<span class="text-teal">%</span></p>
+            <p class="text-sm text-gray-500">Satisfacción de clientes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: logo card -->
+      <div data-aos="fade-left" data-aos-delay="200"
+           class="relative flex items-center justify-center">
+        <div class="absolute w-72 h-72 rounded-full bg-teal/10 blur-3xl"></div>
+        <div class="relative bg-white rounded-3xl shadow-2xl p-12 flex flex-col items-center gap-6 border border-gray-100">
+          <img src="Logos/logo_alta_calidad.png" alt="Grupo Atlantis"
+               class="h-24 object-contain" />
+          <div class="w-16 h-px bg-gray-200"></div>
+          <p class="text-center text-gray-400 text-sm italic">
+            "Construimos el ecosistema empresarial que tu empresa merece."
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  SERVICIOS  —  Overview cards                           ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="servicios" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Nuestros Servicios</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        Todo lo que tu empresa necesita,<br/>en un solo lugar
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Card 1: CRM Lumina -->
+      <a href="CRM/"
+         class="service-card group block rounded-3xl overflow-hidden shadow-lg border border-gray-100"
+         data-aos="fade-up" data-aos-delay="0">
+        <div class="lumina-gradient p-8 text-white">
+          <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-5">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Lumia CRM</h3>
+          <p class="text-white/80 text-sm leading-relaxed">
+            CRM estratégico: conecta, impulsa, escala..
+          </p>
+        </div>
+        <div class="bg-white p-6">
+          <ul class="space-y-2 text-sm text-gray-600 mb-6">
+            <li class="flex items-start feature-item feature-lumina">Automatización de ventas y seguimiento</li>
+            <li class="flex items-start feature-item feature-lumina">Dashboard con métricas en tiempo real</li>
+            <li class="flex items-start feature-item feature-lumina">Integración multicanal</li>
+          </ul>
+          <span class="text-lumina font-semibold text-sm group-hover:underline">
+            Ver más <i class="fa fa-arrow-right ml-1 text-xs"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 2: Branding -->
+      <a href="branding/"
+         class="service-card group block rounded-3xl overflow-hidden shadow-lg border border-gray-100"
+         data-aos="fade-up" data-aos-delay="100">
+        <div class="teal-gradient p-8 text-white">
+          <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-5">
+            <i class="fa-solid fa-palette text-2xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Branding Estratégico</h3>
+          <p class="text-white/80 text-sm leading-relaxed">
+             Construimos marcas estratégicas que generan conexión real.
+
+          </p>
+        </div>
+        <div class="bg-white p-6">
+          <ul class="space-y-2 text-sm text-gray-600 mb-6">
+            <li class="flex items-start feature-item feature-teal">Diseño de identidad visual completa</li>
+            <li class="flex items-start feature-item feature-teal">Estrategia de posicionamiento y voz de marca</li>
+            <li class="flex items-start feature-item feature-teal">Material de marketing y comunicación</li>
+          </ul>
+          <span class="text-teal font-semibold text-sm group-hover:underline">
+            Ver más <i class="fa fa-arrow-right ml-1 text-xs"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 3: Facturación -->
+      <a href="facturacion/"
+         class="service-card group block rounded-3xl overflow-hidden shadow-lg border border-gray-100"
+         data-aos="fade-up" data-aos-delay="200">
+        <div class="gold-gradient p-8 text-white">
+          <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-5">
+            <i class="fa-solid fa-file-invoice text-2xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Facturación Electrónica</h3>
+          <p class="text-white/80 text-sm leading-relaxed">
+            Facturación electrónica estratégica, rápida y 100% conforme.
+
+          </p>
+        </div>
+        <div class="bg-white p-6">
+          <ul class="space-y-2 text-sm text-gray-600 mb-6">
+            <li class="flex items-start feature-item feature-gold">Emisión de CPE certificada por SUNAT</li>
+            <li class="flex items-start feature-item feature-gold">Guías de remisión electrónicas</li>
+            <li class="flex items-start feature-item feature-gold">Reportes tributarios automáticos</li>
+          </ul>
+          <span class="text-gold-dark font-semibold text-sm group-hover:underline">
+            Ver más <i class="fa fa-arrow-right ml-1 text-xs"></i>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  POR QUÉ ELEGIRNOS                                      ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section class="section-dark py-28 relative overflow-hidden">
+  <div class="wave-divider absolute top-0 left-0 right-0 rotate-180">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-teal uppercase">¿Por qué nosotros?</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-4 leading-tight">
+        Un ecosistema completo<br/>para tu empresa
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-6">
+      <div data-aos="fade-up" data-aos-delay="0" class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+        <div class="w-14 h-14 teal-gradient rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-puzzle-piece text-white text-xl"></i>
+        </div>
+        <h4 class="text-white font-semibold mb-2">Integración Total</h4>
+        <p class="text-white/50 text-sm">Todos los servicios conectados en un solo ecosistema empresarial.</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="100" class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+        <div class="w-14 h-14 lumina-gradient rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+        </div>
+        <h4 class="text-white font-semibold mb-2">Seguridad</h4>
+        <p class="text-white/50 text-sm">Infraestructura segura y datos protegidos con los más altos estándares.</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="200" class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+        <div class="w-14 h-14 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-headset text-white text-xl"></i>
+        </div>
+        <h4 class="text-white font-semibold mb-2">Soporte Dedicado</h4>
+        <p class="text-white/50 text-sm">Equipo de expertos disponible para acompañarte en cada paso.</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="300" class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+        <div class="w-14 h-14 teal-gradient rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-rocket text-white text-xl"></i>
+        </div>
+        <h4 class="text-white font-semibold mb-2">Crecimiento</h4>
+        <p class="text-white/50 text-sm">Soluciones escalables que crecen al ritmo de tu negocio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,0 1080,80 1440,40 L1440,80 L0,80 Z" fill="#F0F4FF"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  STATS BAND                                             ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section class="section-dark py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+      <div class="stat-card border-teal text-center pt-6 px-4" data-aos="fade-up" data-aos-delay="0">
+        <p class="font-display text-5xl font-bold text-white">500<span class="text-teal">+</span></p>
+        <p class="text-white/50 text-sm mt-2">Empresas clientes</p>
+      </div>
+      <div class="stat-card border-lumina text-center pt-6 px-4" data-aos="fade-up" data-aos-delay="100">
+        <p class="font-display text-5xl font-bold text-white">1M<span class="text-lumina-light">+</span></p>
+        <p class="text-white/50 text-sm mt-2">Facturas emitidas</p>
+      </div>
+      <div class="stat-card border-gold text-center pt-6 px-4" data-aos="fade-up" data-aos-delay="200">
+        <p class="font-display text-5xl font-bold text-white">300<span class="text-gold">+</span></p>
+        <p class="text-white/50 text-sm mt-2">Marcas construidas</p>
+      </div>
+      <div class="stat-card border-teal text-center pt-6 px-4" data-aos="fade-up" data-aos-delay="300">
+        <p class="font-display text-5xl font-bold text-white">99<span class="text-teal">%</span></p>
+        <p class="text-white/50 text-sm mt-2">Satisfacción cliente</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  CONTACTO / CTA                                         ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="contacto" class="py-28 bg-slate2">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Contacto</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        ¿Listo para impulsar tu negocio?
+      </h2>
+      <p class="text-gray-500 mt-4 max-w-lg mx-auto text-lg">
+        Cuéntanos sobre tu empresa y un asesor de Grupo Atlantis se pondrá en contacto contigo a la brevedad.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl bor En" data-aos="fade-up" data-aos-delay="100">
+      <div class="grid md:grid-cols-5">
+
+        <!-- Left: form -->
+        <div class="md:col-span-3 p-10">
+          <form id="holding-contacto-form" class="space-y-5" data-landing-form="holding-contacto">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                  <input type="text" name="nombre" placeholder="Tu nombre"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Empresa</label>
+                  <input type="text" name="empresa" placeholder="Nombre de tu empresa"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+              <input type="email" name="correo" placeholder="correo@empresa.com"
+                     class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+              <input type="tel" name="telefono" placeholder="+51 999 123 456"
+                     class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Servicio de interés</label>
+              <select name="servicio_interes" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm text-gray-600">
+                <option value="">Selecciona un servicio</option>
+                <option>Lumina CRM</option>
+                <option>Branding Estratégico Integral</option>
+                <option>Facturación Electrónica</option>
+                <option>Todos los servicios</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+              <textarea name="mensaje" rows="4" placeholder="Cuéntanos sobre tu empresa y lo que necesitas..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm resize-none"></textarea>
+            </div>
+            <button type="submit"
+                    class="w-full py-4 rounded-xl bg-navy text-white font-bold text-sm tracking-wide hover:bg-navy-light transition-all">
+              Enviar solicitud <i class="fa fa-paper-plane ml-2"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: info panel -->
+        <div class="md:col-span-2 hero-bg p-10 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Información de contacto</h3>
+            <p class="text-white/60 text-sm leading-relaxed mb-8">
+              Estamos listos para resolver tus dudas y diseñar una solución a la medida de tu negocio.
+            </p>
+            <div class="space-y-5">
+              <div class="flex items-center gap-4 text-white/80">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa fa-envelope text-teal"></i>
+                </div>
+                <span class="text-sm">grupoatlantisfact@gmail.com</span>
+              </div>
+              <div class="flex items-center gap-4 text-white/80">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa fa-phone text-teal"></i>
+                </div>
+                <span class="text-sm">+51 935891867</span>
+              </div>
+              <a href="https://www.facebook.com/atlantis.fact" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-white/80 hover:text-white transition-colors">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa-brands fa-facebook-f text-teal"></i>
+                </div>
+                <span class="text-sm">Facebook</span>
+              </a>
+              <a href="https://www.instagram.com/grupoatlantis" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-white/80 hover:text-white transition-colors">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa-brands fa-instagram text-teal"></i>
+                </div>
+                <span class="text-sm">Instagram</span>
+              </a>
+              <a href="https://www.tiktok.com/@atlantisfact" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-white/80 hover:text-white transition-colors">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa-brands fa-tiktok text-teal"></i>
+                </div>
+                <span class="text-sm">TikTok</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  FOOTER                                                 ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<footer class="hero-bg py-16 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <img src="Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-12 object-contain mb-5" />
+        <p class="text-white/50 text-sm leading-relaxed max-w-xs">
+          Holding empresarial que integra tecnología, identidad de marca y
+          soluciones fiscales para impulsar el crecimiento de tu negocio.
+        </p>
+        <div class="flex gap-3 mt-6">
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition">
+            <i class="fa-brands fa-linkedin-in text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h5 class="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Servicios</h5>
+        <ul class="space-y-3 text-white/50 text-sm">
+          <li><a href="CRM/"      class="hover:text-teal transition">Lumina CRM</a></li>
+          <li><a href="branding/"    class="hover:text-teal transition">Branding Estratégico</a></li>
+          <li><a href="facturacion/" class="hover:text-teal transition">Facturación Electrónica</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h5 class="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Empresa</h5>
+        <ul class="space-y-3 text-white/50 text-sm">
+          <li><a href="#nosotros"  class="hover:text-teal transition">Quiénes somos</a></li>
+          <li><a href="#contacto" class="hover:text-teal transition">Contacto</a></li>
+          <li><a href="#"         class="hover:text-teal transition">Aviso de privacidad</a></li>
+          <li><a href="#"         class="hover:text-teal transition">Términos y condiciones</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/30 text-xs">© 2026 Grupo Atlantis. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-2">
+        <span class="text-white/30 text-xs">Una empresa holding de</span>
+        <img src="Logos/LgoLuminaCRM.png" alt="Lumina CRM" class="h-5 object-contain opacity-50" />
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  SCRIPTS                                                ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<script>
+  // ── AOS Init ────────────────────────────────────────────────
+  AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 60 });
+
+  // ── Navbar scroll effect ────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── Mobile menu toggle ──────────────────────────────────────
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let isOpen = false;
+
+  menuToggle.addEventListener('click', () => {
+    isOpen = !isOpen;
+    mobileMenu.style.maxHeight = isOpen ? mobileMenu.scrollHeight + 'px' : '0';
+    mobileMenu.style.opacity  = isOpen ? '1' : '0';
+    menuToggle.innerHTML = isOpen ? '<i class="fa fa-xmark"></i>' : '<i class="fa fa-bars"></i>';
+  });
+
+  function closeMobile() {
+    isOpen = false;
+    mobileMenu.style.maxHeight = '0';
+    mobileMenu.style.opacity   = '0';
+    menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+  }
+
+  // Guarda los registros de formularios para consulta del panel admin.
+  (() => {
+    const STORAGE_KEY = 'ga_landing_form_records_v1';
+    const form = document.getElementById('holding-contacto-form');
+
+    function readRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return [];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveRecord(record) {
+      const records = readRecords();
+      records.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function showSuccessToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed right-4 bottom-4 z-[90] bg-navy text-white px-5 py-3 rounded-xl shadow-2xl border border-white/15 text-sm font-medium opacity-0 translate-y-3 transition-all duration-300';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-3');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        setTimeout(() => toast.remove(), 320);
+      }, 2400);
+    }
+
+    function showErrorToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed right-4 bottom-4 z-[90] bg-red-600 text-white px-5 py-3 rounded-xl shadow-2xl border border-white/15 text-sm font-medium opacity-0 translate-y-3 transition-all duration-300';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-3');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        setTimeout(() => toast.remove(), 320);
+      }, 2400);
+    }
+
+    if (!form) {
+      return;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const fields = {};
+      for (const [key, value] of formData.entries()) {
+        fields[key] = String(value).trim();
+      }
+
+      const hasAnyValue = Object.values(fields).some((value) => value.length > 0);
+      if (!hasAnyValue) {
+        showErrorToast('Completa al menos un campo antes de enviar.');
+        return;
+      }
+
+      const createdAt = new Date();
+      saveRecord({
+        id: `holding-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        sourceLanding: 'Holding',
+        formId: 'holding-contacto-form',
+        createdAt: createdAt.toISOString(),
+        createdAtLabel: createdAt.toLocaleString('es-PE'),
+        pageUrl: window.location.href,
+        fields,
+      });
+
+      form.reset();
+      showSuccessToast('Listo. Tu solicitud fue registrada correctamente.');
+    });
+  })();
+</script>
+
+</body>
+</html>

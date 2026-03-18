@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facturación Electrónica — Grupo Atlantis</title>
+  <meta name="description" content="Gestiona tus comprobantes electrónicos, controla tu inventario, supervisa tus ventas y accede a reportes clave desde una sola plataforma. Utilizada por miles de empresas en todo el Perú." />
+  <link rel="icon" type="image/png" href="../Logos/logo_alta_calidad.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:   { DEFAULT: '#0B1E4A', light: '#122460', dark: '#060F27' },
+            teal:   { DEFAULT: '#00C2CB', light: '#33D4DC', dark: '#009BA3' },
+            gold:   { DEFAULT: '#F5A623', light: '#FFBB4D', dark: '#C4841A' },
+            lumina: { DEFAULT: '#7C3AED', light: '#9B59F5', dark: '#5B21B6' },
+            slate2: { DEFAULT: '#F0F4FF' },
+          },
+          fontFamily: {
+            sans:    ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* ── Gradients ──────────────────────────────────── */
+    .hero-bg {
+      background: linear-gradient(135deg, #060F27 0%, #0B1E4A 45%, #122460 100%);
+    }
+    .gold-gradient  { background: linear-gradient(135deg, #F5A623, #C4841A); }
+    .teal-gradient  { background: linear-gradient(135deg, #00C2CB, #009BA3); }
+    .section-dark   { background: linear-gradient(180deg, #060F27 0%, #0B1E4A 100%); }
+
+    /* ── Hero animated text ─────────────────────────── */
+    .hero-title span {
+      display: inline-block;
+      background: linear-gradient(90deg, #F5A623, #00C2CB, #F5A623);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
+    /* ── Navbar scroll ──────────────────────────────── */
+    #navbar { transition: background 0.4s, box-shadow 0.4s; }
+    #navbar.scrolled {
+      background: rgba(6, 15, 39, 0.97) !important;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    /* ── Cards ──────────────────────────────────────── */
+    .feature-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ── Carousel dots ──────────────────────────────── */
+    .carousel-dot {
+      height: 0.75rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* ── Stats counter animation ────────────────────── */
+    .stat-number { font-variant-numeric: tabular-nums; }
+
+    /* ── Floating particles ─────────────────────────── */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.07;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ── Wave divider ───────────────────────────────── */
+    .wave-divider svg { display: block; }
+
+    /* ── CTA pulse ──────────────────────────────────── */
+    .btn-pulse { animation: pulse-ring 2.5s ease-out infinite; }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(245,166,35,.55); }
+      70%  { box-shadow: 0 0 0 16px rgba(245,166,35,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+    }
+
+    /* ── Pricing card highlight ─────────────────────── */
+    .pricing-popular {
+      border: 2px solid #F5A623;
+      transform: scale(1.03);
+    }
+
+    /* ── FAQ accordion ──────────────────────────────── */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+    .faq-answer.open { max-height: 300px; }
+
+    /* ── Mobile menu ────────────────────────────────── */
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.4s ease; }
+  </style>
+</head>
+
+<body class="font-sans bg-gray-50 text-gray-800 overflow-x-hidden">
+
+<!-- ══════════════════════════════════════════════════════
+     NAVBAR
+     ══════════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="../" class="flex items-center gap-3">
+      <img src="../Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-10 object-contain" />
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+      <li><a href="../" class="hover:text-gold transition-colors">Inicio</a></li>
+      <li><a href="#que-ofrecemos" class="hover:text-gold transition-colors">Servicios</a></li>
+      <li><a href="#funciones" class="hover:text-gold transition-colors">Funciones</a></li>
+      <li><a href="#planes" class="hover:text-gold transition-colors">Planes</a></li>
+      <li><a href="#faq" class="hover:text-gold transition-colors">FAQ</a></li>
+      <li>
+        <a href="#contacto"
+           class="ml-2 px-5 py-2 rounded-full bg-gold text-navy font-semibold text-sm hover:bg-gold-light transition-all">
+          Contáctanos
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 opacity-0 bg-navy-dark/95 backdrop-blur px-6">
+    <ul class="py-4 flex flex-col gap-4 text-white/90 text-sm font-medium">
+      <li><a href="../" onclick="closeMobile()" class="block hover:text-gold">Inicio</a></li>
+      <li><a href="#que-ofrecemos" onclick="closeMobile()" class="block hover:text-gold">Servicios</a></li>
+      <li><a href="#funciones" onclick="closeMobile()" class="block hover:text-gold">Funciones</a></li>
+      <li><a href="#planes" onclick="closeMobile()" class="block hover:text-gold">Planes</a></li>
+      <li><a href="#faq" onclick="closeMobile()" class="block hover:text-gold">FAQ</a></li>
+      <li><a href="#contacto" onclick="closeMobile()" class="block px-4 py-2 rounded-full bg-gold text-navy text-center font-semibold">Contáctanos</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════════════════ -->
+<section id="hero" class="hero-bg relative min-h-screen flex items-center overflow-hidden">
+
+  <!-- Decorative particles -->
+  <div class="particle w-96 h-96 bg-gold top-[-80px] left-[-80px]"></div>
+  <div class="particle w-64 h-64 bg-teal bottom-20 right-10" style="animation-delay:3s"></div>
+  <div class="particle w-48 h-48 bg-gold top-1/3 right-1/4" style="animation-delay:1.5s"></div>
+
+  <!-- Grid overlay -->
+  <div class="absolute inset-0 opacity-5"
+       style="background-image: linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
+              background-size: 60px 60px;">
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Left: text -->
+    <div data-aos="fade-right" data-aos-duration="900">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-widest text-gold border border-gold/40 mb-6 uppercase">
+        Facturación Electrónica
+      </span>
+      <h1 class="hero-title font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+        Factura de forma<br/><span>rápida y segura</span>
+      </h1>
+      <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-10 max-w-lg">
+        Plataforma de facturación electrónica autorizada por SUNAT como PSE/OSE. Gestiona ventas, 
+        clientes y reportes tributarios desde un solo lugar. Utilizada por miles de 
+        empresas a nivel nacional.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#planes"
+           class="btn-pulse px-8 py-4 rounded-full bg-gold text-navy font-bold text-sm tracking-wide hover:bg-gold-light transition-all">
+          Comenzar ahora
+        </a>
+        <a href="#que-ofrecemos"
+           class="px-8 py-4 rounded-full border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-all">
+          Conoce la plataforma
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex items-center gap-6 mt-10">
+        <div class="flex items-center gap-2 text-white/50 text-xs">
+          <i class="fa-solid fa-shield-halved text-gold"></i>
+          <span>Autorizado SUNAT</span>
+        </div>
+        <div class="flex items-center gap-2 text-white/50 text-xs">
+          <i class="fa-solid fa-lock text-gold"></i>
+          <span>Datos protegidos</span>
+        </div>
+        <div class="flex items-center gap-2 text-white/50 text-xs">
+          <i class="fa-solid fa-clock text-gold"></i>
+          <span>99.9% Uptime</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: mockup visual -->
+    <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="200"
+         class="hidden md:flex justify-center">
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-3xl gold-gradient opacity-15 blur-3xl"></div>
+        <div class="relative bg-navy-light border border-white/10 rounded-3xl p-8 shadow-2xl w-full max-w-md">
+          <!-- Mock header -->
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 gold-gradient rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-file-invoice text-white"></i>
+              </div>
+              <div>
+                <p class="text-white font-semibold text-sm">Panel de Facturación</p>
+                <p class="text-white/40 text-xs">Grupo Atlantis</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">En línea</span>
+          </div>
+
+          <!-- Mock invoice card -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-white/50 text-xs uppercase tracking-wide">Última factura emitida</span>
+              <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">✓ Enviada a SUNAT</span>
+            </div>
+            <p class="text-2xl font-bold text-gold">S/ 24,500.00 <span class="text-sm text-white/40">PEN</span></p>
+            <p class="text-white/40 text-sm mt-1">CPE · Serie F001 · Correlativo 00382</p>
+            <div class="flex gap-2 mt-3">
+              <span class="px-2 py-1 bg-gold/10 text-gold text-xs rounded-lg">PDF</span>
+              <span class="px-2 py-1 bg-gold/10 text-gold text-xs rounded-lg">XML</span>
+              <span class="px-2 py-1 bg-gold/10 text-gold text-xs rounded-lg">Enviar</span>
+            </div>
+          </div>
+
+          <!-- Mock stats row -->
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="bg-white/5 rounded-xl p-3 text-center">
+              <p class="text-white font-bold text-lg">148</p>
+              <p class="text-white/40 text-xs">Este mes</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center">
+              <p class="text-white font-bold text-lg text-green-400">98%</p>
+              <p class="text-white/40 text-xs">Aceptadas</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center">
+              <p class="text-white font-bold text-lg">< 3s</p>
+              <p class="text-white/40 text-xs">Emisión</p>
+            </div>
+          </div>
+
+          <!-- Mock chart -->
+          <div class="bg-white/5 rounded-xl p-4">
+            <p class="text-white/40 text-xs mb-3">Facturación mensual</p>
+            <div class="flex items-end gap-2 h-16">
+              <div class="flex-1 bg-gold/20 rounded-t" style="height:40%"></div>
+              <div class="flex-1 bg-gold/30 rounded-t" style="height:55%"></div>
+              <div class="flex-1 bg-gold/40 rounded-t" style="height:45%"></div>
+              <div class="flex-1 bg-gold/50 rounded-t" style="height:70%"></div>
+              <div class="flex-1 bg-gold/60 rounded-t" style="height:60%"></div>
+              <div class="flex-1 bg-gold/80 rounded-t" style="height:85%"></div>
+              <div class="flex-1 gold-gradient rounded-t" style="height:100%"></div>
+            </div>
+            <div class="flex justify-between mt-2 text-white/30 text-[10px]">
+              <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave bottom -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F0F4FF"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     ¿QUÉ OFRECEMOS? — Carousel auto-scroll (estilo keyfacil)
+     ══════════════════════════════════════════════════════ -->
+<section id="que-ofrecemos" class="bg-slate2 py-24">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Plataforma</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        ¿Qué ofrecemos?
+      </h2>
+      <div class="flex items-center justify-center gap-1.5 mt-4">
+        <span class="block w-10 h-1 rounded-full bg-navy"></span>
+        <span class="block w-3 h-1 rounded-full bg-teal"></span>
+      </div>
+      <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-lg">
+        Todo lo que necesitas para cumplir con tus obligaciones fiscales
+        y gestionar tu facturación de forma profesional.
+      </p>
+    </div>
+
+    <!-- Carousel wrapper -->
+    <div class="relative overflow-hidden" data-aos="fade-up">
+      <div id="ofrecemosTrack" class="flex transition-transform duration-700 ease-in-out">
+
+        <!-- ─── Slide 1 ─── -->
+        <div class="carousel-slide w-full flex-shrink-0">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 px-1">
+
+            <!-- Card 1 — Autorizado por SUNAT -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-stamp text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Autorizado por SUNAT</h4>
+              <p class="text-gray-500 text-sm">Proveedor de Servicios Electrónicos (PSE/OSE) conforme a la normativa vigente de SUNAT.</p>
+            </div>
+
+            <!-- Card 2 — Gestión de Ventas -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-cart-shopping text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Gestión de Ventas</h4>
+              <p class="text-gray-500 text-sm">Registro de ventas, cotizaciones, clientes y catálogos de productos.</p>
+            </div>
+
+            <!-- Card 3 — Control de Inventarios -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-boxes-stacked text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Control de Inventarios</h4>
+              <p class="text-gray-500 text-sm">Stock en tiempo real, kardex, alertas de reabastecimiento y movimientos.</p>
+            </div>
+
+            <!-- Card 4 — Soporte Permanente -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-headset text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Soporte Permanente</h4>
+              <p class="text-gray-500 text-sm">Asistencia tributaria y técnica 24/7 por teléfono, chat o videollamada.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ─── Slide 2 ─── -->
+        <div class="carousel-slide w-full flex-shrink-0">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 px-1">
+
+            <!-- Card 5 — Emisión de CPE -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-file-invoice-dollar text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Emisión de CPE</h4>
+              <p class="text-gray-500 text-sm">Facturas, boletas de venta, notas de crédito, notas de débito y más.</p>
+            </div>
+
+            <!-- Card 6 — Guías de Remisión -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-truck-fast text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Guías de Remisión</h4>
+              <p class="text-gray-500 text-sm">Guías de remisión electrónicas para traslado de bienes conforme a SUNAT.</p>
+            </div>
+
+            <!-- Card 7 — Reportes y Estadísticas -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-chart-column text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Reportes y Estadísticas</h4>
+              <p class="text-gray-500 text-sm">Visualiza y exporta reportes por periodo, RUC, cliente o sucursal.</p>
+            </div>
+
+            <!-- Card 8 — Documentos Personalizados -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-file-pdf text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Documentos Personalizados</h4>
+              <p class="text-gray-500 text-sm">Agrega tu logotipo, datos de contacto y personaliza el formato de tus comprobantes.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ─── Slide 3 ─── -->
+        <div class="carousel-slide w-full flex-shrink-0">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 px-1">
+
+            <!-- Card 9 — Integración API / ERP -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-plug text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Integración API / ERP</h4>
+              <p class="text-gray-500 text-sm">Conecta desde tu sistema actual vía API REST para automatizar la facturación.</p>
+            </div>
+
+            <!-- Card 10 — Validación OSE-SUNAT -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-shield-halved text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Validación OSE-SUNAT</h4>
+              <p class="text-gray-500 text-sm">Verificación en tiempo real del estatus de cada CPE ante SUNAT.</p>
+            </div>
+
+            <!-- Card 11 — Soluciones a Medida -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-code text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Soluciones a Medida</h4>
+              <p class="text-gray-500 text-sm">Desarrollo personalizado para cualquier giro comercial o industrial.</p>
+            </div>
+
+            <!-- Card 12 — Almacenamiento en la Nube -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-md border border-gray-100 text-center">
+              <div class="w-16 h-16 gold-gradient rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-cloud-arrow-up text-white text-2xl"></i>
+              </div>
+              <h4 class="font-semibold text-navy mb-2">Almacenamiento en la Nube</h4>
+              <p class="text-gray-500 text-sm">Tus XML y PDF respaldados y disponibles 24/7 desde cualquier dispositivo.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /track -->
+
+      <!-- Dot indicators -->
+      <div class="flex justify-center gap-3 mt-10">
+        <button class="carousel-dot w-3 h-3 rounded-full bg-navy transition-all duration-300" data-slide="0" aria-label="Slide 1"></button>
+        <button class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300" data-slide="1" aria-label="Slide 2"></button>
+        <button class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+
+    </div><!-- /carousel wrapper -->
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     EXPERIENCIA 10 AÑOS (referencia visual)
+     ══════════════════════════════════════════════════════ -->
+<section class="bg-gray-100 py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Left: placeholders de imágenes -->
+      <div class="relative" data-aos="fade-right">
+        <div class="relative z-20 bg-white rounded-3xl shadow-lg border border-gray-200 h-[300px] md:h-[340px] overflow-hidden">
+          <img src="img/Imagensup.jpg" alt="Imagen superior" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="absolute z-10 -bottom-16 left-20 md:left-32 right-0 bg-white rounded-3xl shadow-xl border border-gray-200 h-[260px] md:h-[300px] overflow-hidden">
+          <img src="img/video-thumb.png" alt="Miniatura de video" class="w-full h-full object-cover" />
+          <div class="absolute z-30 w-24 h-24 rounded-full bg-white border-4 border-white shadow-lg flex items-center justify-center" style="right:-18px; bottom:-18px;">
+            <a href="https://youtu.be/ddP2W23ZEVs" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center">
+              <i class="fa-solid fa-play text-white text-lg ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="h-40"></div>
+      </div>
+
+      <!-- Right: texto -->
+      <div data-aos="fade-left">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mb-8">+8 años de experiencia</h2>
+        <div class="text-gray-600 text-lg leading-relaxed mb-10 space-y-5">
+          <p>
+            Tenemos más de 8 años desarrollando soluciones tecnológicas para empresas en el Perú, impulsando su proceso de modernización y gestión digital.
+          </p>
+          <p>
+            Somos una compañía peruana enfocada en la innovación de software empresarial, con un fuerte compromiso con la seguridad de la información y el cumplimiento de la normativa vigente. Estamos autorizados como Proveedor de Servicios Electrónicos (PSE) por SUNAT, lo que respalda la legalidad y confiabilidad de nuestro servicio.
+          </p>
+          <p>
+            Trabajamos con organizaciones de distintos sectores, ofreciendo herramientas prácticas y escalables que permiten gestionar sus operaciones con mayor control y eficiencia.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <h3 class="text-3xl font-semibold text-navy mb-1">SUNAT - PSE</h3>
+              <p class="text-gray-600 text-lg">Autorizado mediante resolución 034-005-0010431/SUNAT.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+              <h3 class="text-3xl font-semibold text-navy mb-1">ISO 27001</h3>
+              <p class="text-gray-600 text-lg">Certificados en el estándar para la seguridad de la información.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <h3 class="text-3xl font-semibold text-navy mb-1">ESPECIALISTAS</h3>
+              <p class="text-gray-600 text-lg">Brindamos soluciones de facturación a empresas públicas y privadas de cualquier rubro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     EXPERIENCIA / STATS (estilo keyfacil)
+     ══════════════════════════════════════════════════════ -->
+<section class="section-dark py-24 relative overflow-hidden">
+  <!-- Wave top -->
+  <div class="wave-divider absolute top-0 left-0 right-0 rotate-180">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F0F4FF"/>
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: text -->
+      <div data-aos="fade-right">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-4 mb-6 leading-tight">
+          Años de experiencia<br/><span class="text-gold">respaldándonos</span>
+        </h2>
+        <p class="text-white/60 text-lg leading-relaxed mb-6">
+          Contamos con más de 8 años de experiencia desarrollando soluciones tecnológicas para el sector empresarial en el Perú.
+Somos una empresa peruana especializada en innovación de software, comprometida con la seguridad de la información y el cumplimiento normativo. Operamos como Proveedor de Servicios Electrónicos (PSE) autorizado por SUNAT, garantizando respaldo, confiabilidad y cumplimiento legal.
+Acompañamos a empresas de diversos rubros en su proceso de digitalización, brindando herramientas seguras, prácticas y escalables para crecer con orden.
+        </p>
+        <p class="text-white/50 text-base leading-relaxed">
+          Cada comprobante emitido pasa por un riguroso proceso de validación y 
+          envío certificado a SUNAT, asegurando que tu información tributaria siempre esté al día.
+        </p>
+      </div>
+
+      <!-- Right: stat cards -->
+      <div data-aos="fade-left" data-aos-delay="200">
+        <div class="grid grid-cols-2 gap-5">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+            <p class="stat-number font-display text-5xl font-bold text-gold">500+</p>
+            <p class="text-white/50 text-sm mt-2">Empresas Afiliadas</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+            <p class="stat-number font-display text-5xl font-bold text-gold">1,200+</p>
+            <p class="text-white/50 text-sm mt-2">Usuarios Activos</p>
+          </div>
+          <div class="col-span-2 bg-white/5 border border-white/10 rounded-2xl p-7 text-center">
+            <p class="stat-number font-display text-5xl font-bold text-gold">1,000,000+</p>
+            <p class="text-white/50 text-sm mt-2">Documentos Emitidos</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave bottom -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,0 1080,80 1440,40 L1440,80 L0,80 Z" fill="#fff"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FUNCIONES DESTACADAS
+     ══════════════════════════════════════════════════════ -->
+<section id="funciones" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Características</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        Algunas de nuestras funciones
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8 items-center mb-20" data-aos="fade-up">
+      <div class="space-y-12">
+        <div class="relative bg-slate2 border border-gray-200 rounded-xl px-6 pt-12 pb-5 shadow-sm text-center">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-gray-200 text-blue-600 flex items-center justify-center">
+            <i class="fa-solid fa-cloud text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-navy leading-tight">Negocio en la nube</h3>
+          <div class="w-28 h-px bg-gray-300 mx-auto my-2"></div>
+          <p class="text-gray-600">Tu negocio a un clic de distancia desde cualquier lugar.</p>
+        </div>
+
+        <div class="relative bg-slate2 border border-gray-200 rounded-xl px-6 pt-12 pb-5 shadow-sm text-center">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-gray-200 text-blue-600 flex items-center justify-center">
+            <i class="fa-solid fa-print text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-navy leading-tight">Impresión bluetooth</h3>
+          <div class="w-28 h-px bg-gray-300 mx-auto my-2"></div>
+          <p class="text-gray-600">Imprime comprobantes en segundos desde impresoras compatibles.</p>
+        </div>
+
+        <div class="relative bg-slate2 border border-gray-200 rounded-xl px-6 pt-12 pb-5 shadow-sm text-center">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-gray-200 text-blue-600 flex items-center justify-center">
+            <i class="fa-solid fa-gear text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-navy leading-tight">Fácil configuración</h3>
+          <div class="w-28 h-px bg-gray-300 mx-auto my-2"></div>
+          <p class="text-gray-600">Registra tu empresa solo con tu clave SOL.</p>
+        </div>
+      </div>
+
+      <div class="relative flex justify-center" data-aos="zoom-in" data-aos-delay="100">
+        <div class="absolute w-72 h-72 rounded-full bg-gold/10 blur-3xl"></div>
+        <img src="img/Smartphone_sinFondo.png" alt="Aplicación móvil Grupo Atlantis" class="relative z-10 h-[560px] md:h-[650px] w-auto object-contain" />
+      </div>
+
+      <div class="space-y-12">
+        <div class="relative bg-slate2 border border-gray-200 rounded-xl px-6 pt-12 pb-5 shadow-sm text-center">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-gray-200 text-blue-600 flex items-center justify-center">
+            <i class="fa-solid fa-rocket text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-navy leading-tight">Todos los módulos</h3>
+          <div class="w-28 h-px bg-gray-300 mx-auto my-2"></div>
+          <p class="text-gray-600">Acceso a nuevas actualizaciones sin costo adicional.</p>
+        </div>
+
+        <div class="relative bg-slate2 border border-gray-200 rounded-xl px-6 pt-12 pb-5 shadow-sm text-center">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-gray-200 text-blue-600 flex items-center justify-center">
+            <i class="fa-solid fa-desktop text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-navy leading-tight">Cualquier dispositivo</h3>
+          <div class="w-28 h-px bg-gray-300 mx-auto my-2"></div>
+          <p class="text-gray-600">Puedes ingresar a través de una PC, laptop, tablet o celular.</p>
+        </div>
+
+        <div class="relative bg-slate2 border border-gray-200 rounded-xl px-6 pt-12 pb-5 shadow-sm text-center">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-gray-200 text-blue-600 flex items-center justify-center">
+            <i class="fa-solid fa-user-tie text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-navy leading-tight">Soporte dedicado</h3>
+          <div class="w-28 h-px bg-gray-300 mx-auto my-2"></div>
+          <p class="text-gray-600">Conéctate con nosotros por teléfono o chat en instantes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Sistema Grupo Atlantis</span>
+      <h3 class="font-display text-3xl md:text-4xl font-bold text-navy mt-3 leading-tight">
+        Características del sistema
+      </h3>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-5" data-aos="fade-up" data-aos-delay="100">
+      <div class="bg-slate2 border border-gray-100 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+        </div>
+        <h4 class="font-bold text-navy text-2xl mb-2">Sistemas Operativos</h4>
+        <p class="text-gray-600">Compatible con Android, iOS y Windows.</p>
+      </div>
+      <div class="bg-slate2 border border-gray-100 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-cloud text-2xl"></i>
+        </div>
+        <h4 class="font-bold text-navy text-2xl mb-2">Cloud</h4>
+        <p class="text-gray-600">Respaldo global y acceso seguro en la nube.</p>
+      </div>
+      <div class="bg-slate2 border border-gray-100 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        </div>
+        <h4 class="font-bold text-navy text-2xl mb-2">Administrador Web</h4>
+        <p class="text-gray-600">100% administrable con asesoramiento y capacitación.</p>
+      </div>
+      <div class="bg-slate2 border border-gray-100 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-laptop-code text-2xl"></i>
+        </div>
+        <h4 class="font-bold text-navy text-2xl mb-2">Interfaz intuitiva</h4>
+        <p class="text-gray-600">Amigable, práctica, dinámica y fácil de usar.</p>
+      </div>
+      <div class="bg-slate2 border border-gray-100 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-teal/20 text-teal-dark flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-credit-card text-2xl"></i>
+        </div>
+        <h4 class="font-bold text-navy text-2xl mb-2">Múltiple Pago</h4>
+        <p class="text-gray-600">Transferencia, tarjeta, yape, plin y más.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CLIENTES / CONFIANZA
+     ══════════════════════════════════════════════════════ -->
+<section class="bg-slate2 py-24">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Clientes</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        Ellos confían en nosotros
+      </h2>
+      <p class="text-gray-500 mt-4 max-w-lg mx-auto text-lg">
+        Empresas de todos los sectores utilizan nuestra plataforma para su facturación diaria.
+      </p>
+    </div>
+
+    <!-- Testimonials grid -->
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100" data-aos="fade-up" data-aos-delay="0">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+          "Desde que migramos a la plataforma de Grupo Atlantis, el proceso de facturación 
+          se redujo de 15 minutos a menos de 1 minuto por comprobante. El soporte técnico es excelente."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-bold text-sm">RC</div>
+          <div>
+            <p class="font-semibold text-navy text-sm">Roberto Castillo</p>
+            <p class="text-gray-400 text-xs">Director — Comercial Los Andes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+          "Los reportes automáticos nos han ahorrado horas de trabajo contable. La integración 
+          con nuestro ERP fue sencilla gracias al API que ofrecen. 100% recomendado."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center text-white font-bold text-sm">ML</div>
+          <div>
+            <p class="font-semibold text-navy text-sm">María Luisa Paredes</p>
+            <p class="text-gray-400 text-xs">Contadora — Distribuidora Lima</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star text-gold text-sm"></i>
+          <i class="fa-solid fa-star-half-stroke text-gold text-sm"></i>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+          "La personalización de formatos y las guías de remisión electrónicas nos resolvieron un 
+          problema enorme. El equipo de soporte siempre está disponible cuando lo necesitamos."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-teal rounded-full flex items-center justify-center text-white font-bold text-sm">JH</div>
+          <div>
+            <p class="font-semibold text-navy text-sm">Jorge Huamán</p>
+            <p class="text-gray-400 text-xs">Gerente — Transportes Cusco Express</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PLANES / PRECIOS
+     ══════════════════════════════════════════════════════ -->
+<section id="planes" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-10" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Nuestros Precios</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        Planes a tu medida
+      </h2>
+      <p class="text-gray-500 mt-4 max-w-lg mx-auto text-lg">
+        Elige el plan que mejor se adapte al volumen de facturación de tu empresa.
+      </p>
+    </div>
+
+    <!-- Tabs de periodo -->
+    <div class="flex justify-center mb-12" data-aos="fade-up">
+      <div class="inline-flex items-center bg-gray-100 rounded-full p-1.5 gap-1">
+        <button onclick="switchPeriod('mensual')" id="tab-mensual" class="period-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-indigo-600 text-white shadow">
+          MENSUAL
+        </button>
+        <button onclick="switchPeriod('trimestral')" id="tab-trimestral" class="period-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all text-gray-500 hover:text-gray-700">
+          03 MESES
+        </button>
+        <button onclick="switchPeriod('semestral')" id="tab-semestral" class="period-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all text-gray-500 hover:text-gray-700">
+          06 MESES <span class="ml-1 text-[10px] bg-green-600 text-white px-2 py-0.5 rounded-full font-bold">DESCUENTO</span>
+        </button>
+        <button onclick="switchPeriod('anual')" id="tab-anual" class="period-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all text-gray-500 hover:text-gray-700">
+          ANUAL <span class="ml-1 text-[10px] bg-green-600 text-white px-2 py-0.5 rounded-full font-bold">DESCUENTO</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid de 4 planes -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+
+      <!-- ── Plan Impulso ── -->
+      <div class="plan-card bg-white rounded-2xl p-7 shadow-lg border border-gray-100 flex flex-col" data-price="0" data-regular="29" data-aos="fade-up" data-aos-delay="0">
+        <div class="mb-4">
+          <h3 class="font-display text-xl font-bold text-navy">Plan Impulso</h3>
+          <p class="text-teal text-xs font-semibold mt-1">Ideal para emprendedores</p>
+        </div>
+        <div class="mb-1">
+          <p class="text-sm text-gray-400 line-through plan-regular">S/. 29.00</p>
+        </div>
+        <div class="mb-5">
+          <p class="text-4xl font-extrabold text-green-600 plan-price">Gratis</p>
+          <p class="text-xs text-gray-400 mt-1 price-period-label">Mensual</p>
+        </div>
+        <ul class="space-y-2.5 mb-6 flex-1 text-sm">
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            20 documentos / mes
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            01 Establecimiento
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            01 Almacén
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            100 Productos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Caja ilimitado
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Certificado Digital
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Web, Android, iOS, Huawei
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Todos los módulos
+          </li>
+          <li class="flex items-start gap-2 text-gray-400">
+            <i class="fa-solid fa-circle-xmark mt-0.5 text-xs"></i>
+            Asesoría Personalizada
+          </li>
+          <li class="flex items-start gap-2 text-gray-400">
+            <i class="fa-solid fa-circle-xmark mt-0.5 text-xs"></i>
+            Soporte Personalizado
+          </li>
+        </ul>
+        <div class="border-t border-gray-100 pt-4 mb-5 space-y-1 text-xs text-gray-500">
+          <p><i class="fa-solid fa-users mr-1.5 text-navy"></i> 01 Usuario</p>
+          <p><i class="fa-solid fa-cubes mr-1.5 text-navy"></i> Todos los módulos</p>
+        </div>
+        <a href="#contacto" class="block text-center py-3 rounded-xl border-2 border-navy text-navy font-semibold text-sm hover:bg-navy hover:text-white transition-all">
+          Comenzar gratis
+        </a>
+        <p class="text-[11px] text-gray-400 text-center mt-3">Perfecto para iniciar formalmente tu negocio.</p>
+      </div>
+
+      <!-- ── Plan Control (Popular) ── -->
+      <div class="plan-card bg-white rounded-2xl p-7 shadow-xl border-2 border-gold flex flex-col relative" data-price="39" data-regular="60" data-aos="fade-up" data-aos-delay="100">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 gold-gradient rounded-full text-white text-[10px] font-bold tracking-wide shadow">
+          MÁS POPULAR
+        </div>
+        <div class="mb-4">
+          <h3 class="font-display text-xl font-bold text-navy">Plan Control</h3>
+          <p class="text-teal text-xs font-semibold mt-1">El más elegido por las PYMES</p>
+        </div>
+        <div class="mb-1">
+          <p class="text-sm text-gray-400 line-through plan-regular">S/. 60.00</p>
+        </div>
+        <div class="mb-5">
+          <p class="text-4xl font-extrabold text-navy plan-price">S/.39 <span class="text-sm font-normal text-gray-400">/mes</span></p>
+          <p class="text-xs text-gray-400 mt-1">Inc. IGV · <span class="price-period-label">Mensual</span></p>
+        </div>
+        <ul class="space-y-2.5 mb-6 flex-1 text-sm">
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            300 documentos / mes
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            01 Establecimiento
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            02 Almacenes
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            1000 Productos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Certificado Digital
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Web, Android, iOS, Huawei
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Todos los módulos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Asesoría Personalizada
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Soporte Personalizado
+          </li>
+        </ul>
+        <div class="border-t border-gray-100 pt-4 mb-5 space-y-1 text-xs text-gray-500">
+          <p><i class="fa-solid fa-users mr-1.5 text-navy"></i> 1–3 Usuarios</p>
+          <p><i class="fa-solid fa-cash-register mr-1.5 text-navy"></i> Caja chica ilimitada</p>
+          <p><i class="fa-solid fa-headset mr-1.5 text-navy"></i> Soporte y Actualización permanente</p>
+        </div>
+        <a href="#contacto" class="block text-center py-3 rounded-xl gold-gradient text-white font-semibold text-sm hover:opacity-90 transition-all shadow">
+          Elegir plan
+        </a>
+        <p class="text-[11px] text-gray-400 text-center mt-3">Ideal para negocios en crecimiento que necesitan orden.</p>
+      </div>
+
+      <!-- ── Plan Gestión Control ── -->
+      <div class="plan-card bg-white rounded-2xl p-7 shadow-lg border border-gray-100 flex flex-col" data-price="59" data-regular="99" data-aos="fade-up" data-aos-delay="200">
+        <div class="mb-4">
+          <h3 class="font-display text-xl font-bold text-navy">Plan Gestión Control</h3>
+          <p class="text-teal text-xs font-semibold mt-1">Control financiero y operativo avanzado</p>
+        </div>
+        <div class="mb-1">
+          <p class="text-sm text-gray-400 line-through plan-regular">S/. 99.00</p>
+        </div>
+        <div class="mb-5">
+          <p class="text-4xl font-extrabold text-navy plan-price">S/.59 <span class="text-sm font-normal text-gray-400">/mes</span></p>
+          <p class="text-xs text-gray-400 mt-1">Inc. IGV · <span class="price-period-label">Mensual</span></p>
+        </div>
+        <ul class="space-y-2.5 mb-6 flex-1 text-sm">
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            500 documentos / mes
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            02 Establecimientos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            02 Almacenes
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            1000 Productos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Reporte de ingresos y egresos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Dashboard de ventas en tiempo real
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Cuentas por cobrar y pagar
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Productos más vendidos
+          </li>
+          <li class="flex items-start gap-2 text-gray-600">
+            <i class="fa-solid fa-circle-check text-green-500 mt-0.5 text-xs"></i>
+            Clientes top
+          </li>
+        </ul>
+        <div class="border-t border-gray-100 pt-4 mb-5 space-y-1 text-xs text-gray-500">
+          <p><i class="fa-solid fa-users mr-1.5 text-navy"></i> 1–5 Usuarios</p>
+          <p><i class="fa-solid fa-cash-register mr-1.5 text-navy"></i> Caja chica ilimitada</p>
+          <p><i class="fa-solid fa-paper-plane mr-1.5 text-navy"></i> Envío PDF vía WhatsApp</p>
+          <p><i class="fa-solid fa-headset mr-1.5 text-navy"></i> Soporte prioritario</p>
+          <p><i class="fa-solid fa-arrows-rotate mr-1.5 text-navy"></i> Soporte y Actualización permanente</p>
+        </div>
+        <a href="#contacto" class="block text-center py-3 rounded-xl border-2 border-navy text-navy font-semibold text-sm hover:bg-navy hover:text-white transition-all">
+          Elegir plan
+        </a>
+        <p class="text-[11px] text-gray-400 text-center mt-3">Diseñado para empresas que buscan análisis y control total.</p>
+      </div>
+
+      <!-- ── Plan Corporativo ── -->
+      <div class="plan-card bg-navy rounded-2xl p-7 shadow-lg flex flex-col text-white" data-price="119" data-regular="139" data-aos="fade-up" data-aos-delay="300">
+        <div class="mb-4">
+          <h3 class="font-display text-xl font-bold">Plan Corporativo</h3>
+          <p class="text-gold text-xs font-semibold mt-1">Escalabilidad empresarial</p>
+        </div>
+        <div class="mb-1">
+          <p class="text-sm text-white/40 line-through plan-regular">S/. 139.00</p>
+        </div>
+        <div class="mb-5">
+          <p class="text-4xl font-extrabold text-gold plan-price">S/.119 <span class="text-sm font-normal text-white/50">/mes</span></p>
+          <p class="text-xs text-white/50 mt-1">Inc. IGV · <span class="price-period-label">Mensual</span></p>
+        </div>
+        <ul class="space-y-2.5 mb-6 flex-1 text-sm">
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Documentos ilimitados
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            04 Establecimientos
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            04 Almacenes
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            10,000 Productos
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Cuentas por cobrar y pagar
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Reporte de ingresos y egresos
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Dashboard de ventas en tiempo real
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Productos más vendidos
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Clientes top
+          </li>
+          <li class="flex items-start gap-2 text-white/80">
+            <i class="fa-solid fa-circle-check text-gold mt-0.5 text-xs"></i>
+            Envío PDF vía WhatsApp
+          </li>
+        </ul>
+        <div class="border-t border-white/20 pt-4 mb-5 space-y-1 text-xs text-white/60">
+          <p><i class="fa-solid fa-users mr-1.5 text-gold"></i> Usuarios ilimitados</p>
+          <p><i class="fa-solid fa-cash-register mr-1.5 text-gold"></i> Caja chica ilimitada</p>
+          <p><i class="fa-solid fa-headset mr-1.5 text-gold"></i> Soporte prioritario</p>
+          <p><i class="fa-solid fa-arrows-rotate mr-1.5 text-gold"></i> Soporte y Actualización permanente</p>
+        </div>
+        <a href="#contacto" class="block text-center py-3 rounded-xl gold-gradient text-white font-semibold text-sm hover:opacity-90 transition-all shadow">
+          Elegir plan
+        </a>
+        <p class="text-[11px] text-white/40 text-center mt-3">Solución integral para empresas en expansión.</p>
+      </div>
+
+    </div>
+
+    <!-- Verificado SUNAT -->
+    <div class="mt-10 text-center" data-aos="fade-up">
+      <p class="text-gray-400 text-sm"><i class="fa-solid fa-shield-halved text-green-500 mr-1"></i> Verificado por SUNAT · Todos los planes incluyen certificado digital</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FAQ (estilo keyfacil)
+     ══════════════════════════════════════════════════════ -->
+<section id="faq" class="bg-slate2 py-24">
+  <div class="max-w-3xl mx-auto px-6">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">FAQ</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        Preguntas frecuentes
+      </h2>
+    </div>
+
+    <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+
+      <!-- FAQ 1 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+          <span class="font-semibold text-navy pr-4">¿Qué necesito para comenzar a facturar?</span>
+          <i class="fa-solid fa-chevron-down text-gold transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 pb-0">
+          <p class="text-gray-600 text-sm leading-relaxed pb-6">
+            Necesitas contar con un RUC 10 con negocio o RUC 20 activo ante SUNAT, 
+            además de tener acceso a tu clave SOL. Con estos datos puedes registrarte 
+            y comenzar a emitir comprobantes de inmediato. Nuestro equipo te guía en 
+            todo el proceso de configuración.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+          <span class="font-semibold text-navy pr-4">¿Puedo administrar múltiples empresas?</span>
+          <i class="fa-solid fa-chevron-down text-gold transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 pb-0">
+          <p class="text-gray-600 text-sm leading-relaxed pb-6">
+            Sí, en el plan Profesional y Empresarial puedes gestionar varias empresas o 
+            razones sociales desde una misma cuenta. Cada empresa tiene su propia 
+            configuración de series, correlativos y formatos personalizados.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+          <span class="font-semibold text-navy pr-4">¿Puedo personalizar el formato de mis facturas?</span>
+          <i class="fa-solid fa-chevron-down text-gold transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 pb-0">
+          <p class="text-gray-600 text-sm leading-relaxed pb-6">
+            Por supuesto. Puedes agregar tu logotipo, datos de contacto, colores corporativos 
+            y configurar la estructura del PDF según las necesidades de tu empresa. Los formatos 
+            cumplen con todos los requisitos de SUNAT.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+          <span class="font-semibold text-navy pr-4">¿Cómo funciona la integración con mi sistema actual?</span>
+          <i class="fa-solid fa-chevron-down text-gold transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 pb-0">
+          <p class="text-gray-600 text-sm leading-relaxed pb-6">
+            Ofrecemos una API REST documentada que permite integrar nuestra plataforma con 
+            cualquier ERP, sistema contable o aplicación propia. Nuestro equipo técnico te 
+            acompaña durante todo el proceso de integración sin costo adicional en planes 
+            Empresariales.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+          <span class="font-semibold text-navy pr-4">¿Qué pasa con mis facturas si cancelo el servicio?</span>
+          <i class="fa-solid fa-chevron-down text-gold transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 pb-0">
+          <p class="text-gray-600 text-sm leading-relaxed pb-6">
+            Tus archivos XML y PDF permanecen disponibles para descarga durante 60 días 
+            después de la cancelación. Además, puedes exportar toda tu información en cualquier 
+            momento mientras tu cuenta esté activa. Cumplimos con la obligación de conservación 
+            conforme a la normativa de SUNAT.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 6 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+          <span class="font-semibold text-navy pr-4">¿Cómo anulo un comprobante emitido?</span>
+          <i class="fa-solid fa-chevron-down text-gold transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 pb-0">
+          <p class="text-gray-600 text-sm leading-relaxed pb-6">
+            Desde la plataforma puedes generar una comunicación de baja o emitir una nota 
+            de crédito según corresponda, conforme al esquema de anulación de SUNAT. 
+            Recibirás confirmación en tiempo real del estatus del proceso.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CONTACTO / CTA
+     ══════════════════════════════════════════════════════ -->
+<section id="contacto" class="py-28 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-xs font-bold tracking-widest text-gold uppercase">Contacto</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-navy mt-4 leading-tight">
+        ¿Tienes alguna consulta?
+      </h2>
+      <p class="text-gray-500 mt-4 max-w-lg mx-auto text-lg">
+        Escríbenos y te contactaremos lo más pronto posible.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+      <div class="grid md:grid-cols-5">
+
+        <!-- Left: form -->
+        <div class="md:col-span-3 p-10">
+          <form id="facturacion-contacto-form" class="space-y-5" data-landing-form="facturacion-contacto">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                  <input type="text" name="nombre" placeholder="Tu nombre"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Empresa</label>
+                  <input type="text" name="empresa" placeholder="Nombre de tu empresa"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+                  <input type="email" name="correo" placeholder="correo@empresa.com"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                  <input type="tel" name="telefono" placeholder="+51 999 123 456"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Plan de interés</label>
+              <select name="plan_interes" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm text-gray-600">
+                <option value="">Selecciona un plan</option>
+                <option>Básico — S/ 99/mes</option>
+                <option>Profesional — S/ 199/mes</option>
+                <option>Empresarial — S/ 399/mes</option>
+                <option>Solución a medida</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+              <textarea name="mensaje" rows="4" placeholder="Cuéntanos sobre tu empresa y lo que necesitas..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm resize-none"></textarea>
+            </div>
+            <button type="submit"
+                    class="w-full py-4 rounded-xl gold-gradient text-white font-bold text-sm tracking-wide hover:opacity-90 transition-all">
+              Enviar solicitud <i class="fa fa-paper-plane ml-2"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: info panel -->
+        <div class="md:col-span-2 hero-bg p-10 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Información de contacto</h3>
+            <p class="text-white/60 text-sm leading-relaxed mb-8">
+              Nuestro equipo está listo para ayudarte a elegir el plan perfecto para tu empresa.
+            </p>
+            <div class="space-y-5">
+              <div class="flex items-center gap-4 text-white/80">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa fa-envelope text-gold"></i>
+                </div>
+                <span class="text-sm">facturacion@grupoatlantis.pe</span>
+              </div>
+              <div class="flex items-center gap-4 text-white/80">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa fa-phone text-gold"></i>
+                </div>
+                <span class="text-sm">+51 (01) 730-4000</span>
+              </div>
+              <div class="flex items-center gap-4 text-white/80">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa-brands fa-whatsapp text-gold"></i>
+                </div>
+                <span class="text-sm">WhatsApp Soporte</span>
+              </div>
+              <div class="flex items-center gap-4 text-white/80">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                  <i class="fa-solid fa-clock text-gold"></i>
+                </div>
+                <div>
+                  <span class="text-sm block">Lun - Vie: 8:00 AM - 7:00 PM</span>
+                  <span class="text-xs text-white/40">Sáb: 9:00 AM - 2:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-10">
+            <p class="text-white/40 text-xs mb-4 uppercase tracking-widest">Un servicio de</p>
+            <img src="../Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-8 object-contain object-left" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════ -->
+<footer class="hero-bg py-16 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <img src="../Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-12 object-contain mb-5" />
+        <p class="text-white/50 text-sm leading-relaxed max-w-xs">
+          Plataforma de facturación electrónica autorizada por SUNAT.
+          Un servicio de Grupo Atlantis — Holding Empresarial.
+        </p>
+        <div class="flex gap-3 mt-6">
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-gold hover:bg-white/20 transition">
+            <i class="fa-brands fa-linkedin-in text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-gold hover:bg-white/20 transition">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-gold hover:bg-white/20 transition">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-gold hover:bg-white/20 transition">
+            <i class="fa-brands fa-youtube text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Plataforma -->
+      <div>
+        <h5 class="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Plataforma</h5>
+        <ul class="space-y-3 text-white/50 text-sm">
+          <li><a href="#que-ofrecemos" class="hover:text-gold transition">Servicios</a></li>
+          <li><a href="#funciones" class="hover:text-gold transition">Funciones</a></li>
+          <li><a href="#planes" class="hover:text-gold transition">Planes y Precios</a></li>
+          <li><a href="#faq" class="hover:text-gold transition">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+
+      <!-- Empresa -->
+      <div>
+        <h5 class="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Empresa</h5>
+        <ul class="space-y-3 text-white/50 text-sm">
+          <li><a href="../" class="hover:text-gold transition">Grupo Atlantis</a></li>
+          <li><a href="../#nosotros" class="hover:text-gold transition">Quiénes somos</a></li>
+          <li><a href="#contacto" class="hover:text-gold transition">Contacto</a></li>
+          <li><a href="#" class="hover:text-gold transition">Aviso de privacidad</a></li>
+          <li><a href="#" class="hover:text-gold transition">Términos y condiciones</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/30 text-xs">© 2026 Grupo Atlantis. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-4 text-white/30 text-xs">
+        <span>Facturación Electrónica CPE</span>
+        <span>·</span>
+        <span>Autorizado SUNAT</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCRIPTS
+     ══════════════════════════════════════════════════════ -->
+<script>
+  // ── AOS Init ──────────────────────────────────────────
+  AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 60 });
+
+  // ── Navbar scroll effect ──────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── Mobile menu toggle ────────────────────────────────
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let isOpen = false;
+
+  menuToggle.addEventListener('click', () => {
+    isOpen = !isOpen;
+    mobileMenu.style.maxHeight = isOpen ? mobileMenu.scrollHeight + 'px' : '0';
+    mobileMenu.style.opacity  = isOpen ? '1' : '0';
+    menuToggle.innerHTML = isOpen ? '<i class="fa fa-xmark"></i>' : '<i class="fa fa-bars"></i>';
+  });
+
+  function closeMobile() {
+    isOpen = false;
+    mobileMenu.style.maxHeight = '0';
+    mobileMenu.style.opacity   = '0';
+    menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+  }
+
+  // ── Ofrecemos Carousel ─────────────────────────────────
+  (() => {
+    const track = document.getElementById('ofrecemosTrack');
+    const dots  = document.querySelectorAll('.carousel-dot');
+    const totalSlides = dots.length;
+    let current = 0;
+    let autoTimer;
+
+    function goToSlide(index) {
+      current = index;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => {
+        d.classList.toggle('bg-navy', i === current);
+        d.classList.toggle('bg-gray-300', i !== current);
+        d.style.width  = i === current ? '2rem' : '0.75rem';
+      });
+    }
+
+    function nextSlide() {
+      goToSlide((current + 1) % totalSlides);
+    }
+
+    function startAuto() {
+      autoTimer = setInterval(nextSlide, 4000);
+    }
+
+    function resetAuto() {
+      clearInterval(autoTimer);
+      startAuto();
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(parseInt(dot.dataset.slide));
+        resetAuto();
+      });
+    });
+
+    // Touch / swipe support
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        diff > 0 ? goToSlide(Math.min(current + 1, totalSlides - 1))
+                  : goToSlide(Math.max(current - 1, 0));
+        resetAuto();
+      }
+    });
+
+    // Init
+    goToSlide(0);
+    startAuto();
+  })();
+
+  // ── Pricing period tabs ────────────────────────────────
+  function switchPeriod(period) {
+    // Update active tab style
+    document.querySelectorAll('.period-tab').forEach(tab => {
+      tab.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+      tab.classList.add('text-gray-500');
+    });
+    const activeTab = document.getElementById('tab-' + period);
+    if (activeTab) {
+      activeTab.classList.add('bg-indigo-600', 'text-white', 'shadow');
+      activeTab.classList.remove('text-gray-500');
+    }
+
+    // Period config: months, discount multiplier, label
+    const config = {
+      mensual:    { meses: 1,  descuento: 1,    label: 'Mensual',    sufijo: '/mes' },
+      trimestral: { meses: 3,  descuento: 1,    label: 'Trimestral', sufijo: '/3 meses' },
+      semestral:  { meses: 6,  descuento: 0.90, label: 'Semestral',  sufijo: '/6 meses' },
+      anual:      { meses: 12, descuento: 0.80, label: 'Anual',      sufijo: '/año' }
+    };
+    const c = config[period] || config.mensual;
+
+    // Update period labels
+    document.querySelectorAll('.price-period-label').forEach(el => {
+      el.textContent = c.label;
+    });
+
+    // Update each plan card prices
+    document.querySelectorAll('.plan-card').forEach(card => {
+      const basePrice = parseFloat(card.dataset.price);      // monthly promo price
+      const regularPrice = parseFloat(card.dataset.regular);  // monthly regular price
+      const priceEl = card.querySelector('.plan-price');
+      const regularEl = card.querySelector('.plan-regular');
+
+      if (basePrice === 0) {
+        // Plan Impulso is always free
+        priceEl.innerHTML = 'Gratis';
+        if (regularEl) {
+          const regTotal = (regularPrice * c.meses).toFixed(2);
+          regularEl.textContent = 'S/. ' + regTotal;
+        }
+        return;
+      }
+
+      // Calc total for the period with discount
+      const total = Math.round(basePrice * c.meses * c.descuento);
+      // Regular total (no discount)
+      const regTotal = (regularPrice * c.meses).toFixed(2);
+
+      // Determine suffix color based on card type
+      const isCorporativo = card.classList.contains('bg-navy');
+      const suffixClass = isCorporativo ? 'text-sm font-normal text-white/50' : 'text-sm font-normal text-gray-400';
+
+      priceEl.innerHTML = 'S/.' + total + ' <span class="' + suffixClass + '">' + c.sufijo + '</span>';
+      if (regularEl) {
+        regularEl.textContent = 'S/. ' + regTotal;
+      }
+    });
+  }
+
+  // ── FAQ accordion ─────────────────────────────────────
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('i');
+    const isCurrentlyOpen = answer.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(a => {
+      a.classList.remove('open');
+      a.style.maxHeight = '0';
+      a.style.paddingBottom = '0';
+    });
+    document.querySelectorAll('.faq-answer').forEach((_, i) => {
+      const allBtns = document.querySelectorAll('.faq-answer');
+      // Reset all icons
+    });
+    document.querySelectorAll('button i.fa-chevron-down, button i.fa-chevron-up').forEach(ic => {
+      ic.style.transform = 'rotate(0deg)';
+    });
+
+    // Open clicked if it was closed
+    if (!isCurrentlyOpen) {
+      answer.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // Guarda los registros de formularios para consulta del panel admin.
+  (() => {
+    const STORAGE_KEY = 'ga_landing_form_records_v1';
+    const form = document.getElementById('facturacion-contacto-form');
+
+    function readRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return [];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveRecord(record) {
+      const records = readRecords();
+      records.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function showSuccessToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed right-4 bottom-4 z-[90] bg-navy text-white px-5 py-3 rounded-xl shadow-2xl border border-white/15 text-sm font-medium opacity-0 translate-y-3 transition-all duration-300';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-3');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        setTimeout(() => toast.remove(), 320);
+      }, 2400);
+    }
+
+    if (!form) {
+      return;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const fields = {};
+      for (const [key, value] of formData.entries()) {
+        fields[key] = String(value).trim();
+      }
+
+      const createdAt = new Date();
+      saveRecord({
+        id: `facturacion-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        sourceLanding: 'Facturacion',
+        formId: 'facturacion-contacto-form',
+        createdAt: createdAt.toISOString(),
+        createdAtLabel: createdAt.toLocaleString('es-PE'),
+        pageUrl: window.location.href,
+        fields,
+      });
+
+      form.reset();
+      showSuccessToast('Listo. Tu solicitud fue registrada correctamente.');
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | Grupo Atlantis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0E1628',
+            steel: '#1D2A44',
+            mint: '#2EC4B6',
+            amber: '#F4A261',
+            fog: '#F3F6FB',
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          },
+          boxShadow: {
+            panel: '0 25px 50px -20px rgba(14,22,40,.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(46,196,182,.18), transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(244,162,97,.18), transparent 40%),
+        linear-gradient(135deg, #0e1628 0%, #1d2a44 55%, #0e1628 100%);
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="font-sans text-ink">
+  <main class="max-w-7xl mx-auto px-4 py-8 md:py-10">
+    <section id="loginView" class="min-h-[80vh] grid place-items-center">
+      <div class="glass w-full max-w-md rounded-3xl shadow-panel border border-white/70 p-8">
+        <p class="text-xs tracking-[.25em] uppercase text-steel/70 font-semibold">Acceso Restringido</p>
+        <h1 class="text-3xl font-bold mt-3">Panel de Administracion</h1>
+        <p class="text-sm text-steel/70 mt-2">Ingresa con tus credenciales para ver los registros de formularios.</p>
+
+        <form id="adminLoginForm" class="mt-8 space-y-5">
+          <div>
+            <label class="block text-sm font-medium mb-2" for="username">Usuario</label>
+            <input id="username" name="username" type="text" autocomplete="username" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-mint/60" placeholder="Usuario" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2" for="password">Contrasena</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-mint/60" placeholder="Contrasena" />
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-ink text-white py-3.5 font-semibold hover:bg-steel transition-colors">
+            Iniciar sesion
+          </button>
+        </form>
+
+        <p id="loginError" class="text-sm text-red-600 mt-4 hidden">Credenciales incorrectas.</p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <header class="glass rounded-2xl border border-white/60 p-4 md:p-6 shadow-panel">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-xs tracking-[.22em] uppercase text-steel/70 font-semibold">Administracion</p>
+            <h2 class="text-2xl md:text-3xl font-bold mt-2">Registros de Formularios</h2>
+            <p class="text-sm text-steel/70 mt-1">Fuente: localStorage (clave: ga_landing_form_records_v1)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="refreshBtn" class="px-4 py-2.5 rounded-lg bg-steel text-white text-sm font-medium hover:bg-ink transition-colors">Actualizar</button>
+            <button id="exportCsvBtn" class="px-4 py-2.5 rounded-lg bg-mint text-ink text-sm font-semibold hover:brightness-95 transition">Exportar CSV</button>
+            <button id="exportJsonBtn" class="px-4 py-2.5 rounded-lg bg-amber text-ink text-sm font-semibold hover:brightness-95 transition">Exportar JSON</button>
+            <button id="logoutBtn" class="px-4 py-2.5 rounded-lg border border-steel/20 text-steel text-sm font-semibold hover:bg-white transition">Cerrar sesion</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid md:grid-cols-5 gap-4 mt-5">
+        <article class="glass rounded-xl border border-white/70 p-4">
+          <p class="text-xs uppercase tracking-[.18em] text-steel/60">Total</p>
+          <p id="kpiTotal" class="text-3xl font-bold mt-2">0</p>
+        </article>
+        <article class="glass rounded-xl border border-white/70 p-4">
+          <p class="text-xs uppercase tracking-[.18em] text-steel/60">CRM</p>
+          <p id="kpiCrm" class="text-3xl font-bold mt-2">0</p>
+        </article>
+        <article class="glass rounded-xl border border-white/70 p-4">
+          <p class="text-xs uppercase tracking-[.18em] text-steel/60">Branding</p>
+          <p id="kpiBranding" class="text-3xl font-bold mt-2">0</p>
+        </article>
+        <article class="glass rounded-xl border border-white/70 p-4">
+          <p class="text-xs uppercase tracking-[.18em] text-steel/60">Facturacion</p>
+          <p id="kpiFacturacion" class="text-3xl font-bold mt-2">0</p>
+        </article>
+        <article class="glass rounded-xl border border-white/70 p-4">
+          <p class="text-xs uppercase tracking-[.18em] text-steel/60">Ultimo registro</p>
+          <p id="kpiLast" class="text-sm font-semibold mt-3">Sin datos</p>
+        </article>
+      </div>
+
+      <div class="glass rounded-2xl border border-white/60 p-4 mt-5 shadow-panel">
+        <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between mb-4">
+          <input id="searchInput" type="search" class="w-full md:w-80 rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-mint/50" placeholder="Buscar por landing, form o contenido..." />
+          <select id="landingFilter" class="rounded-lg border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-mint/50">
+            <option value="all">Todos los landings</option>
+            <option value="Holding">Holding</option>
+            <option value="CRM">CRM</option>
+            <option value="Branding">Branding</option>
+            <option value="Facturacion">Facturacion</option>
+          </select>
+        </div>
+
+        <div class="overflow-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full text-sm">
+            <thead class="bg-fog text-steel">
+              <tr>
+                <th class="text-left font-semibold px-4 py-3">Fecha</th>
+                <th class="text-left font-semibold px-4 py-3">Landing</th>
+                <th class="text-left font-semibold px-4 py-3">Formulario</th>
+                <th class="text-left font-semibold px-4 py-3">Telefono</th>
+                <th class="text-left font-semibold px-4 py-3">Campos</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'ga_landing_form_records_v1';
+    const SESSION_KEY = 'ga_admin_logged_in_v1';
+
+    const ADMIN_USERNAME = 'admin';
+    const ADMIN_PASSWORD_HASH = '747cf6e2fda0b76a8b7093dc8874f1c4d09a5acce5b6c177479ec34a4b1c5e66';
+
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const loginForm = document.getElementById('adminLoginForm');
+    const loginError = document.getElementById('loginError');
+
+    const kpiTotal = document.getElementById('kpiTotal');
+    const kpiCrm = document.getElementById('kpiCrm');
+    const kpiBranding = document.getElementById('kpiBranding');
+    const kpiFacturacion = document.getElementById('kpiFacturacion');
+    const kpiLast = document.getElementById('kpiLast');
+
+    const tableBody = document.getElementById('recordsTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const landingFilter = document.getElementById('landingFilter');
+
+    const refreshBtn = document.getElementById('refreshBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const exportJsonBtn = document.getElementById('exportJsonBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    let cachedRecords = [];
+
+    function parseRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return [];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function hashText(text) {
+      const encoder = new TextEncoder();
+      return crypto.subtle.digest('SHA-256', encoder.encode(text)).then((buffer) => {
+        const bytes = Array.from(new Uint8Array(buffer));
+        return bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatFieldPairs(fields) {
+      if (!fields || typeof fields !== 'object') {
+        return '<span class="text-slate-400">Sin campos</span>';
+      }
+      const entries = Object.entries(fields);
+      if (entries.length === 0) {
+        return '<span class="text-slate-400">Sin campos</span>';
+      }
+      return entries
+        .map(([key, value]) => {
+          return '<div><span class="font-semibold text-steel">' + escapeHtml(key) + ':</span> ' + escapeHtml(value) + '</div>';
+        })
+        .join('');
+    }
+
+    function toLabelDate(isoDate) {
+      const date = new Date(isoDate);
+      if (Number.isNaN(date.getTime())) {
+        return 'Fecha no valida';
+      }
+      return date.toLocaleString('es-PE');
+    }
+
+    function normalizeText(record) {
+      const telefono = (record.fields && record.fields.telefono) ? record.fields.telefono : '';
+      const base = [
+        record.sourceLanding || '',
+        record.formId || '',
+        telefono,
+        JSON.stringify(record.fields || {}),
+      ].join(' ');
+      return base.toLowerCase();
+    }
+
+    function applyFilters(records) {
+      const search = searchInput.value.trim().toLowerCase();
+      const selectedLanding = landingFilter.value;
+
+      return records.filter((record) => {
+        const landingMatch = selectedLanding === 'all' || record.sourceLanding === selectedLanding;
+        const searchMatch = !search || normalizeText(record).includes(search);
+        return landingMatch && searchMatch;
+      });
+    }
+
+    function renderKpis(records) {
+      const crmCount = records.filter((r) => r.sourceLanding === 'CRM').length;
+      const brandingCount = records.filter((r) => r.sourceLanding === 'Branding').length;
+      const facturacionCount = records.filter((r) => r.sourceLanding === 'Facturacion').length;
+
+      kpiTotal.textContent = String(records.length);
+      kpiCrm.textContent = String(crmCount);
+      kpiBranding.textContent = String(brandingCount);
+      kpiFacturacion.textContent = String(facturacionCount);
+
+      if (records.length === 0) {
+        kpiLast.textContent = 'Sin datos';
+      } else {
+        const last = records[records.length - 1];
+        kpiLast.textContent = toLabelDate(last.createdAt);
+      }
+    }
+
+    function renderTable(records) {
+      if (records.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No hay registros para mostrar.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = records
+        .slice()
+        .reverse()
+        .map((record) => {
+          const telefono = (record.fields && record.fields.telefono) ? record.fields.telefono : '-';
+          return '<tr>' +
+            '<td class="px-4 py-3 whitespace-nowrap">' + escapeHtml(toLabelDate(record.createdAt)) + '</td>' +
+            '<td class="px-4 py-3">' + escapeHtml(record.sourceLanding || '-') + '</td>' +
+            '<td class="px-4 py-3">' + escapeHtml(record.formId || '-') + '</td>' +
+            '<td class="px-4 py-3 whitespace-nowrap">' + escapeHtml(telefono) + '</td>' +
+            '<td class="px-4 py-3 max-w-md">' + formatFieldPairs(record.fields) + '</td>' +
+          '</tr>';
+        })
+        .join('');
+    }
+
+    function refreshDashboard() {
+      cachedRecords = parseRecords();
+      renderKpis(cachedRecords);
+      renderTable(applyFilters(cachedRecords));
+    }
+
+    function toCsvValue(value) {
+      const text = value == null ? '' : String(value);
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    function buildCsv(records) {
+      const header = ['id', 'sourceLanding', 'formId', 'telefono', 'createdAt', 'pageUrl', 'fields'];
+      const rows = records.map((record) => {
+        const telefono = (record.fields && record.fields.telefono) ? record.fields.telefono : '';
+        return [
+          toCsvValue(record.id),
+          toCsvValue(record.sourceLanding),
+          toCsvValue(record.formId),
+          toCsvValue(telefono),
+          toCsvValue(record.createdAt),
+          toCsvValue(record.pageUrl),
+          toCsvValue(JSON.stringify(record.fields || {})),
+        ].join(',');
+      });
+      return [header.join(','), ...rows].join('\n');
+    }
+
+    function downloadTextFile(fileName, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function openDashboard() {
+      loginView.classList.add('hidden');
+      dashboardView.classList.remove('hidden');
+      refreshDashboard();
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      dashboardView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      loginForm.reset();
+    }
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      loginError.classList.add('hidden');
+
+      const username = (new FormData(loginForm).get('username') || '').toString().trim();
+      const password = (new FormData(loginForm).get('password') || '').toString();
+      const passwordHash = await hashText(password);
+
+      if (username === ADMIN_USERNAME && passwordHash === ADMIN_PASSWORD_HASH) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        openDashboard();
+        return;
+      }
+
+      loginError.classList.remove('hidden');
+    });
+
+    refreshBtn.addEventListener('click', refreshDashboard);
+    searchInput.addEventListener('input', () => renderTable(applyFilters(cachedRecords)));
+    landingFilter.addEventListener('change', () => renderTable(applyFilters(cachedRecords)));
+
+    exportCsvBtn.addEventListener('click', () => {
+      const filtered = applyFilters(cachedRecords);
+      const csv = buildCsv(filtered);
+      downloadTextFile('registros-admin.csv', csv, 'text/csv;charset=utf-8;');
+    });
+
+    exportJsonBtn.addEventListener('click', () => {
+      const filtered = applyFilters(cachedRecords);
+      const json = JSON.stringify(filtered, null, 2);
+      downloadTextFile('registros-admin.json', json, 'application/json;charset=utf-8;');
+    });
+
+    logoutBtn.addEventListener('click', logout);
+
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      openDashboard();
+    }
+  </script>
+</body>
+</html>
