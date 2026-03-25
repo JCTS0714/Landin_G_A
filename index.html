@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grupo Atlantis — Holding Empresarial</title>
-  <link rel="icon" type="image/png" href="./Logos/logo_alta_calidad.png" />
+  <link rel="icon" type="image/png" href="./logos/logo_alta_calidad.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -137,6 +137,40 @@
 
     /* ── Mobile menu ───────────────────────────────────── */
     #mobile-menu { transition: max-height 0.4s ease, opacity 0.4s ease; }
+
+    /* ── Pillar circles ────────────────────────────────── */
+    .pillar-circle {
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), box-shadow 0.4s ease;
+      cursor: default;
+    }
+    .pillar-circle:hover {
+      transform: scale(1.15);
+    }
+    .pillar-circle:hover .pillar-label {
+      opacity: 1; transform: translateY(0);
+    }
+    .pillar-label {
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* ── Gradient ring around logo ─────────────────────── */
+    .logo-ring {
+      background: conic-gradient(#00C2CB 0deg, #00C2CB 120deg, #38bdf8 120deg, #38bdf8 240deg, #F97316 240deg, #F97316 360deg);
+      animation: ring-spin 12s linear infinite;
+    }
+    @keyframes ring-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Subtle float for the logo area ────────────────── */
+    .logo-float {
+      animation: logo-float 5s ease-in-out infinite;
+    }
+    @keyframes logo-float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
   </style>
 </head>
 
@@ -150,15 +184,15 @@
 
     <!-- Logo -->
     <a href="#hero" class="flex items-center gap-3">
-      <img src="Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-10 object-contain" />
+      <img src="logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-10 object-contain" />
     </a>
 
     <!-- Desktop links -->
     <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
       <li><a href="#nosotros"    class="hover:text-teal transition-colors">Nosotros</a></li>
       <li><a href="#servicios"   class="hover:text-teal transition-colors">Servicios</a></li>
-      <li><a href="CRM/"      class="hover:text-teal transition-colors">Lumina CRM</a></li>
-      <li><a href="Branding/"    class="hover:text-teal transition-colors">Branding</a></li>
+      <li><a href="crm/"      class="hover:text-teal transition-colors">Lumia CRM</a></li>
+      <li><a href="branding/"    class="hover:text-teal transition-colors">Branding</a></li>
       <li><a href="facturacion/" class="hover:text-teal transition-colors">Facturación</a></li>
       <li>
         <a href="#contacto"
@@ -179,7 +213,7 @@
     <ul class="py-4 flex flex-col gap-4 text-white/90 text-sm font-medium">
       <li><a href="#nosotros"    onclick="closeMobile()" class="block hover:text-teal">Nosotros</a></li>
       <li><a href="#servicios"   onclick="closeMobile()" class="block hover:text-teal">Servicios</a></li>
-      <li><a href="CRM/index.html"      onclick="closeMobile()" class="block hover:text-teal">Lumina CRM</a></li>
+      <li><a href="crm/"      onclick="closeMobile()" class="block hover:text-teal">Lumia CRM</a></li>
       <li><a href="branding/"    onclick="closeMobile()" class="block hover:text-teal">Branding</a></li>
       <li><a href="facturacion/" onclick="closeMobile()" class="block hover:text-teal">Facturación Electrónica</a></li>
       <li><a href="#contacto"    onclick="closeMobile()" class="block px-4 py-2 rounded-full bg-gold text-navy text-center font-semibold">Contáctanos</a></li>
@@ -240,7 +274,7 @@
           <i class="fa-solid fa-chart-line"></i>
         </div>
         <div>
-          <p class="text-white font-semibold">Lumina CRM</p>
+          <p class="text-white font-semibold">Lumia CRM</p>
           <p class="text-white/60 text-xs">Gestión inteligente de clientes</p>
         </div>
       </div>
@@ -314,18 +348,73 @@ Grupo Atlantis es una empresa holding que integra un portafolio de soluciones em
         </div>
       </div>
 
-      <!-- Right: logo card -->
+      <!-- Right: interactive symbol breakdown -->
       <div data-aos="fade-left" data-aos-delay="200"
-           class="relative flex items-center justify-center">
-        <div class="absolute w-72 h-72 rounded-full bg-teal/10 blur-3xl"></div>
-        <div class="relative bg-white rounded-3xl shadow-2xl p-12 flex flex-col items-center gap-6 border border-gray-100">
-          <img src="Logos/logo_alta_calidad.png" alt="Grupo Atlantis"
-               class="h-24 object-contain" />
-          <div class="w-16 h-px bg-gray-200"></div>
-          <p class="text-center text-gray-400 text-sm italic">
-            "Construimos el ecosistema empresarial que tu empresa merece."
+           class="relative flex flex-col items-center gap-10">
+
+        <!-- Pillar circles row -->
+        <div class="flex items-end justify-center gap-8 md:gap-12">
+
+          <!-- Ambiental -->
+          <div class="pillar-circle flex flex-col items-center gap-3">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-teal to-teal-dark shadow-lg shadow-teal/30 flex items-center justify-center">
+              <i class="fa-solid fa-leaf text-white text-2xl md:text-3xl"></i>
+            </div>
+            <div class="pillar-label text-center max-w-[140px]">
+              <p class="text-teal text-xs font-bold uppercase tracking-wide">Ambiental</p>
+              <p class="text-gray-500 text-[11px] leading-snug mt-1">Eficiencia de recursos y operación responsable.</p>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div class="pillar-circle flex flex-col items-center gap-3">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-sky-400 to-sky-600 shadow-lg shadow-sky-400/30 flex items-center justify-center">
+              <i class="fa-solid fa-users text-white text-2xl md:text-3xl"></i>
+            </div>
+            <div class="pillar-label text-center max-w-[140px]">
+              <p class="text-sky-600 text-xs font-bold uppercase tracking-wide">Social</p>
+              <p class="text-gray-500 text-[11px] leading-snug mt-1">Relaciones de valor con clientes y comunidad.</p>
+            </div>
+          </div>
+
+          <!-- Económico -->
+          <div class="pillar-circle flex flex-col items-center gap-3">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 shadow-lg shadow-orange-400/30 flex items-center justify-center">
+              <i class="fa-solid fa-chart-pie text-white text-2xl md:text-3xl"></i>
+            </div>
+            <div class="pillar-label text-center max-w-[140px]">
+              <p class="text-orange-600 text-xs font-bold uppercase tracking-wide">Económico</p>
+              <p class="text-gray-500 text-[11px] leading-snug mt-1">Rentabilidad, estabilidad e innovación.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Connecting dots -->
+        <div class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal/40"></span>
+          <span class="w-1 h-1 rounded-full bg-sky-400/40"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-orange-400/40"></span>
+        </div>
+
+        <!-- Logo with gradient ring -->
+        <div class="logo-float relative flex items-center justify-center">
+          <div class="logo-ring absolute w-44 h-44 md:w-52 md:h-52 rounded-full opacity-20"></div>
+          <div class="relative w-40 h-40 md:w-48 md:h-48 rounded-full bg-white shadow-2xl border border-gray-100 flex items-center justify-center">
+            <img src="logos/logo_alta_calidad.png" alt="Logo completo de Grupo Atlantis"
+                 class="h-20 md:h-24 object-contain" />
+          </div>
+        </div>
+
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-navy">Centro: Sostenibilidad</p>
+
+        <!-- Quote block -->
+        <div class="max-w-md border-l-4 border-gold bg-gold/5 rounded-r-xl px-5 py-4">
+          <p class="text-gray-600 text-sm leading-relaxed italic">
+            "Cuando lo ambiental, lo social y lo económico se integran, se logra un crecimiento sostenible — esa es la esencia de Grupo Atlantis."
           </p>
         </div>
+
       </div>
 
     </div>
@@ -349,7 +438,7 @@ Grupo Atlantis es una empresa holding que integra un portafolio de soluciones em
     <div class="grid md:grid-cols-3 gap-8">
 
       <!-- Card 1: CRM Lumina -->
-      <a href="CRM/"
+      <a href="crm/"
          class="service-card group block rounded-3xl overflow-hidden shadow-lg border border-gray-100"
          data-aos="fade-up" data-aos-delay="0">
         <div class="lumina-gradient p-8 text-white">
@@ -565,7 +654,7 @@ Grupo Atlantis es una empresa holding que integra un portafolio de soluciones em
               <label class="block text-sm font-medium text-gray-700 mb-1">Servicio de interés</label>
               <select name="servicio_interes" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal/40 text-sm text-gray-600">
                 <option value="">Selecciona un servicio</option>
-                <option>Lumina CRM</option>
+                <option>Lumia CRM</option>
                 <option>Branding Estratégico Integral</option>
                 <option>Facturación Electrónica</option>
                 <option>Todos los servicios</option>
@@ -641,20 +730,23 @@ Grupo Atlantis es una empresa holding que integra un portafolio de soluciones em
 
       <!-- Brand -->
       <div class="md:col-span-2">
-        <img src="Logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-12 object-contain mb-5" />
+        <img src="logos/logo_alta_calidad.png" alt="Grupo Atlantis" class="h-12 object-contain mb-5" />
         <p class="text-white/50 text-sm leading-relaxed max-w-xs">
           Holding empresarial que integra tecnología, identidad de marca y
           soluciones fiscales para impulsar el crecimiento de tu negocio.
         </p>
         <div class="flex gap-3 mt-6">
-          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition">
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition" aria-label="LinkedIn Grupo Atlantis">
             <i class="fa-brands fa-linkedin-in text-sm"></i>
           </a>
-          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition">
+          <a href="https://www.instagram.com/grupoatlantis" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition" aria-label="Instagram Grupo Atlantis">
             <i class="fa-brands fa-instagram text-sm"></i>
           </a>
-          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition">
+          <a href="https://www.facebook.com/atlantis.fact" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition" aria-label="Facebook Grupo Atlantis">
             <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="https://www.tiktok.com/@atlantisfact" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:text-teal hover:bg-white/20 transition" aria-label="TikTok Grupo Atlantis">
+            <i class="fa-brands fa-tiktok text-sm"></i>
           </a>
         </div>
       </div>
@@ -663,7 +755,7 @@ Grupo Atlantis es una empresa holding que integra un portafolio de soluciones em
       <div>
         <h5 class="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Servicios</h5>
         <ul class="space-y-3 text-white/50 text-sm">
-          <li><a href="CRM/"      class="hover:text-teal transition">Lumina CRM</a></li>
+          <li><a href="crm/"      class="hover:text-teal transition">Lumia CRM</a></li>
           <li><a href="branding/"    class="hover:text-teal transition">Branding Estratégico</a></li>
           <li><a href="facturacion/" class="hover:text-teal transition">Facturación Electrónica</a></li>
         </ul>
@@ -687,7 +779,7 @@ Grupo Atlantis es una empresa holding que integra un portafolio de soluciones em
       <p class="text-white/30 text-xs">© 2026 Grupo Atlantis. Todos los derechos reservados.</p>
       <div class="flex items-center gap-2">
         <span class="text-white/30 text-xs">Una empresa holding de</span>
-        <img src="Logos/LgoLuminaCRM.png" alt="Lumina CRM" class="h-5 object-contain opacity-50" />
+        <img src="logos/LgoLuminaCRM.png" alt="Lumia CRM" class="h-5 object-contain opacity-50" />
       </div>
     </div>
 
